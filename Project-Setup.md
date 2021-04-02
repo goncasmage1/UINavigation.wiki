@@ -4,7 +4,8 @@ In order to setup the plugin, do the following steps:
 
 - Copy the following ActionMappings into your project's DefaultInput.ini file, located in your project's Config folder. If your project doesn't have this ini file, simply add an input action to it, and that file will be generated. After you've done this, restart the editor for the changes to take place. (Backup your previous DefaultInput.ini file just in case!)
 
-  `+ActionMappings=(ActionName="MenuUp",Key=W,bShift=False,bCtrl=False,bAlt=False,bCmd=False)
+  `
+  +ActionMappings=(ActionName="MenuUp",Key=W,bShift=False,bCtrl=False,bAlt=False,bCmd=False)
   +ActionMappings=(ActionName="MenuDown",Key=S,bShift=False,bCtrl=False,bAlt=False,bCmd=False)
   +ActionMappings=(ActionName="MenuLeft",Key=A,bShift=False,bCtrl=False,bAlt=False,bCmd=False)
   +ActionMappings=(ActionName="MenuRight",Key=D,bShift=False,bCtrl=False,bAlt=False,bCmd=False)
@@ -20,7 +21,8 @@ In order to setup the plugin, do the following steps:
   +ActionMappings=(ActionName="MenuNext",bShift=False,bCtrl=False,bAlt=False,bCmd=False,Key=Gamepad_RightShoulder)
   +ActionMappings=(ActionName="MenuNext",bShift=False,bCtrl=False,bAlt=False,bCmd=False,Key=E)
   +ActionMappings=(ActionName="MenuPrevious",bShift=False,bCtrl=False,bAlt=False,bCmd=False,Key=Gamepad_LeftShoulder)
-  +ActionMappings=(ActionName="MenuPrevious",bShift=False,bCtrl=False,bAlt=False,bCmd=False,Key=Q)`
+  +ActionMappings=(ActionName="MenuPrevious",bShift=False,bCtrl=False,bAlt=False,bCmd=False,Key=Q)
+  `
 
 - Either:
   - 1:
