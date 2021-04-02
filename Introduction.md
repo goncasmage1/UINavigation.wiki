@@ -1,5 +1,3 @@
-# UI Navigation Introduction
-
 UI Navigation is a free and open-source UE4 plugin that allows you to create menus that can be navigated with mouse, keyboard and/or gamepad. It also works with VR games.
 
 The plugin is designed to be hands-off, flexible and extendable.
