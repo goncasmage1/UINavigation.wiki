@@ -16,6 +16,5 @@ In order to setup the plugin, do the following steps:
       - 2:
         - Add an UINavPCComponent to your existing Player Controller and add the UINavPCReceiver interface.
     - Make sure this new UINavController is being used by the GameMode
-    - Create new UserWidget, change its parent to UINavWidget
-    - Setup the widget as indicated in this blueprint
+    - Setup the widget you want to add to the screen as indicated in the following wiki page
     - Using the PlayerController, add the UINavWidget to the viewport, like in the UINavPC blueprint
