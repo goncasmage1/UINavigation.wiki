@@ -1,5 +1,22 @@
 In order to allow your widgets to be navigated using the plugin, you'll have to do some modifications to them:
-- Change your widget blueprint's parent class to UINavWidget
-- Replace all your buttons located directly in your widget's hierarchy with UINavButtons.
-  - You can do this most easily by right clicking on each of the existing buttons and selecting "Wrap With" and then "UINavButton". You can then copy the previous button's style into the new UINavButton and then right-click your old button again and selecting "Replace With" and then "Child". If there are any subwidgets that have buttons, and those are the ones that are supposed to be navigated, you'll have to convert them to UINavComponents (more on that in [this section](https://github.com/goncasmage1/UINavigation/wiki)).
-  - Any OnClick, OnPressed and OnReleased events that you had previously will still work, and they will now also be triggered by keyboard and gamepad. OnHovered and OnUnhovered events will also work with any input, but these will still be triggered by the mouse in certain situations where they probably shouldn't, so I'd recommend you use the plugin's navigation events instead.
+- Change your widget blueprint's parent class to **UINavWidget**
+- Replace all your buttons located directly in your widget's hierarchy with **UINavButtons**.
+  - You can do this most easily by right clicking on each of the existing buttons and selecting `Wrap With` and then `UINavButton`. You can then copy the previous button's style into the new **UINavButton** and then right-click your old button again and selecting `Replace With` and then `Child`. If there are any subwidgets that have buttons, and those are the ones that are supposed to be navigated, you'll have to convert them to **UINavComponents** (more on that in [this section](https://github.com/goncasmage1/UINavigation/wiki)).
+  - If there are elements in your widget that are used as individual elements but aren't Buttons (e.g. an InventorySlot widget which represents an individual element that can be navigated but that isn't a Button and instead has a Button inside it), those should be reparented to **UINavComponents**. UINavComponents are supposed to be individual navigation elements that need to have at least a UINavButton inside them, and optionally a Text element. Other than that, they can have pretty much whatever you want.
+  - Any **OnClick**, **OnPressed** and **OnReleased** events that you had previously will still work, and they will now also be triggered by keyboard and gamepad. **OnHovered** and **OnUnhovered** events will also work with any input, but these will still be triggered by the mouse in certain situations where they probably shouldn't, so I'd recommend you use the plugin's navigation events instead.
+
+Throughout the documentation, when I use the word **UINavElements** I'll be referring to **UINavButtons or UINavComponents**, given that they are sometimes interchangeable (i.e. there are places where you can have a bunch of UINavButtons, a bunch of UINavComponents or a combination of them).
+
+Once you've done this, you'll have to setup the **Navigation Grids** in your widget. The plugin needs to know explicitly how the buttons in your widget are laid out, and the way you do this using the plugin is through Navigation Grids.
+
+You have 3 types of Navigation Grids: **Vertical** and **Horizontal Grids** (1D grids) and **2D grids** (e.g. like the ones you'd see in a Uniform Grid Panel).
+
+You can setup the Navigation Grids in 2 ways:
+- Using Auto-Appended navigation: this is the recommended way to do this! You can do this by adding the "UIN_" prefix to a Horizontal, Vertical or Scroll Box, or a Uniform Grid 2D in order to let the plugin automatically determine that type of grid and how many buttons it has.
+- If for some reason you can't use the 1st option, the legacy way of doing this is to add the `Ready For Setup` event in your UINavWidget and call either the `AppendNavigationGrid1D` or `AppendNavigationGrid2D` functions. You must call one of these for each grid in your widget and you must call them in the order the buttons are laid out in your widget (e.g. if, on your widget's hierarchy, you have first a horizontal box with a bunch of UINavElements, and then a Uniform Grid Panel with more UINavElements, you should first call the AppendNavigationGrid1D function and then the AppendNavigationGrid2D function).
+  - The AppendNavigationGrid1D will receive as parameters:
+    - The **GridType** (only applies for 1D grids)
+    - The **Dimension**. Basically the number of buttons in this grid. You can use the `GetChildrenCount` node of whatever Widget element contains the UINavButtons or UINavComponents as its children, so that you won't have to change a thing if you add or remove elements from there. Alternatively you can also pass -1 to use all the buttons in the widget for that grid.
+  - The AppendNavigationGrid2D will receive as parameters:
+    - The **GridType** (only applies for 1D grids)
+    - The **DimensionX** or **DimensionY**. The plugin assumes that your 2D grid will never change its X dimension, but its Y Dimension can vary even at runtime (using the appropriate setup). For this reason you have to pass the DimensionX parameter as something greater than 0, but the Y parameter can also be 0.
