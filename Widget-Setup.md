@@ -5,7 +5,6 @@ In order to allow your widgets to be navigated using the plugin, you'll have to 
   - UINavComponents have **OnClicked**, **OnPressed** and **OnReleased** events that will be called regardless of the input method you're using.
   - **OnHovered** and **OnUnhovered** events will only be triggered by the mouse, so you should use the **OnNavigate** event in the UINavWidget instead. UINavComponents also have **OnNavigatedTo** and **OnNavigatedFrom** events, which are called when they are navigated to (i.e. hovered) and navigated from (i.e. unhovered).
   - Override **GetInitialFocusComponent** to specify which UINavComponent should be navigated to (i.e. focused) when this widget is navigated to (i.e. focused). By default, it's the first UINavComponent in the hierarchy.
-
-**Important Note**: Buttons that are only supposed to be clicked with the mouse should be normal Buttons and should NOT be focusable. In your project, the only widgets that should be Focuseable are your UINavWidgets,  your UINavComponents and the Buttons inside the UINavComponents, nothing else!
-
-If a UserWidget doesn't have any buttons to navigate at any point in its lifetime, it doesn't need to be a UINavWidget.
+  - Buttons that are only supposed to be clicked with the mouse should be normal Buttons and should NOT be focusable. In your project, the only widgets that should be Focuseable are your UINavWidgets,  your UINavComponents and the Buttons inside the UINavComponents, nothing else!
+  - If a UserWidget doesn't have any buttons to navigate at any point in its lifetime, nor does it need to receive the player's input, it doesn't need to be a UINavWidget.
+  - If your navigation elements are split between multiple sub-widgets, only the root widget must be a UINavWidget. However, if you use nested UINavWidgets, you'll have more info on navigation events (the sub-widgets have the UINavWidget events) and you'll also be able to treat the nested UINavWidgets as sub-menus using the MaintainNavigationForChild property on the root widget(s).
