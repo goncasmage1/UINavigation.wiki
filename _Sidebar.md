@@ -2,4 +2,4 @@
 - [[Project Setup]]
   - [[Setup 2]]
 - [[Widget Setup]]
-  - [[UINavWidget Events/Properties]
+  - [[UINavWidget Events & Properties]
