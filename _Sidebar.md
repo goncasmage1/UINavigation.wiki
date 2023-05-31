@@ -1,4 +1,4 @@
-- [[UI Navigation 3.0]]
+- [[Home]]
 - [[Project Setup]]
     - [[Setup 2]]
 - [[Widget Setup]]
