@@ -1,4 +1,4 @@
 - [[UI Navigation 3.0]]
-- [[Setup 1]]
+- [[Project Setup]]
     - [[Setup 2]]
 - [[More Setup]]
