@@ -7,4 +7,5 @@ In order to allow your widgets to be navigated using the plugin, you'll have to 
   - Override **GetInitialFocusComponent** to specify which UINavComponent should be navigated to (i.e. focused) when this widget is navigated to (i.e. focused). By default, it's the first UINavComponent in the hierarchy.
 
 **Important Note**: Buttons that are only supposed to be clicked with the mouse should be normal Buttons and should NOT be focusable. In your project, the only widgets that should be Focuseable are your UINavWidgets,  your UINavComponents and the Buttons inside the UINavComponents, nothing else!
+
 If a UserWidget doesn't have any buttons to navigate, it doesn't need to be a UINavWidget.
